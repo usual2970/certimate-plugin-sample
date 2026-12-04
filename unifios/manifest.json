@@ -12,6 +12,25 @@
   "priority": 0,
   "protocol_version": 4,
   "provider_type": "unifios",
+  "release": {
+    "assets": {
+      "darwin/amd64": "unifios_darwin_amd64.zip",
+      "darwin/arm64": "unifios_darwin_arm64.zip",
+      "linux/amd64": "unifios_linux_amd64.zip",
+      "linux/arm64": "unifios_linux_arm64.zip",
+      "windows/amd64": "unifios_windows_amd64.zip"
+    },
+    "checksums": {
+      "darwin/amd64": "245fa13c001c0b542df17c0107c219ae365b41db54c5ddefd2a5fe4c75fffbc8",
+      "darwin/arm64": "6010e6cd69a09507f76b5a192328a988bcad5f1aad325080eaab3613ca18df09",
+      "linux/amd64": "3d2bddd1b147e18c8857fabbad28c99c4993703dcd271547e940720b0cb1807c",
+      "linux/arm64": "98c57fd1aa757cc585a66ad4252e0b1fc569a1025fb0ae3721de0711a65b07d6",
+      "windows/amd64": "585b83c94ba3d19b6060be5e8637ea09ba68abfafd424520388ff8b5c047f976"
+    },
+    "repo": "usual2970/certimate-plugin-sample",
+    "tag": "unifios/v0.1.0",
+    "commit": "a6eefa81afef6398b273be9960550e9415a7cbbc"
+  },
   "usages": [
     "hosting"
   ],
