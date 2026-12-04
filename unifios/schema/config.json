@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "form/v1",
+  "provider": "unifios",
+  "category": "deploy",
+  "schema": {
+    "noticeKey": "plugin.unifios.deploy.notice",
+    "columns": []
+  }
+}

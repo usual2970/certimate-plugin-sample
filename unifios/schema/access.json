@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "form/v1",
+  "provider": "unifios",
+  "category": "access",
+  "schema": {
+    "columns": [
+      {
+        "name": "serverUrl",
+        "valueType": "text",
+        "labelKey": "plugin.unifios.access.serverUrl.label",
+        "placeholderKey": "plugin.unifios.access.serverUrl.placeholder",
+        "tooltipKey": "plugin.unifios.access.serverUrl.tooltip",
+        "required": true,
+        "default": "https://localhost:11443",
+        "validateWhen": [
+          {
+            "validator": "url"
+          }
+        ]
+      },
+      {
+        "name": "username",
+        "valueType": "text",
+        "labelKey": "plugin.unifios.access.username.label",
+        "placeholderKey": "plugin.unifios.access.username.placeholder",
+        "required": true
+      },
+      {
+        "name": "password",
+        "valueType": "secret",
+        "labelKey": "plugin.unifios.access.password.label",
+        "placeholderKey": "plugin.unifios.access.password.placeholder",
+        "required": true,
+        "secret": true
+      },
+      {
+        "name": "allowInsecureConnections",
+        "valueType": "switch",
+        "labelKey": "plugin.unifios.access.allowInsecureConnections.label",
+        "tooltipKey": "plugin.unifios.access.allowInsecureConnections.tooltip",
+        "default": true
+      }
+    ]
+  }
+}

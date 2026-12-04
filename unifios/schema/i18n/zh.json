@@ -1,0 +1,14 @@
+{
+  "plugin.unifios.name": "UniFi OS",
+  "plugin.unifios.description": "通过 UniFi OS 证书接口上传并启用证书。",
+  "plugin.unifios.deploy.notice": "部署时会登录管理接口，上传当前证书并设为活动证书，然后删除本插件以前为同一域名、同一密钥类型创建的旧条目。手动上传的证书会保留。UniFi OS Server 默认地址是 https://localhost:11443；UDM、UCG 等硬件请填写 https://设备地址（端口 443）。",
+  "plugin.unifios.access.serverUrl.label": "UniFi OS 地址",
+  "plugin.unifios.access.serverUrl.placeholder": "https://localhost:11443",
+  "plugin.unifios.access.serverUrl.tooltip": "UniFi OS Server 的管理端口是 11443。UDM、UCG 等 UniFi OS 硬件使用 443 端口上的同一套接口。",
+  "plugin.unifios.access.username.label": "用户名",
+  "plugin.unifios.access.username.placeholder": "请输入 UniFi OS 管理员用户名",
+  "plugin.unifios.access.password.label": "密码",
+  "plugin.unifios.access.password.placeholder": "请输入 UniFi OS 管理员密码",
+  "plugin.unifios.access.allowInsecureConnections.label": "忽略 SSL/TLS 证书验证",
+  "plugin.unifios.access.allowInsecureConnections.tooltip": "管理接口经常使用自签名证书，因此默认跳过校验。关闭后会验证服务端证书。"
+}

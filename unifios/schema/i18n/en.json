@@ -1,0 +1,14 @@
+{
+  "plugin.unifios.name": "UniFi OS",
+  "plugin.unifios.description": "Upload and activate certificates through the UniFi OS certificate API.",
+  "plugin.unifios.deploy.notice": "Deployment logs in to the management API, uploads the current certificate, activates it, then deletes older entries this plugin created for the same domain and key type. Certificates uploaded by hand are left in place. UniFi OS Server defaults to https://localhost:11443; UniFi OS hardware uses https://<device> on port 443.",
+  "plugin.unifios.access.serverUrl.label": "UniFi OS URL",
+  "plugin.unifios.access.serverUrl.placeholder": "https://localhost:11443",
+  "plugin.unifios.access.serverUrl.tooltip": "UniFi OS Server listens on port 11443. UDM, UCG, and other UniFi OS hardware serve the same API on port 443.",
+  "plugin.unifios.access.username.label": "Username",
+  "plugin.unifios.access.username.placeholder": "UniFi OS admin username",
+  "plugin.unifios.access.password.label": "Password",
+  "plugin.unifios.access.password.placeholder": "UniFi OS admin password",
+  "plugin.unifios.access.allowInsecureConnections.label": "Allow insecure SSL/TLS connections",
+  "plugin.unifios.access.allowInsecureConnections.tooltip": "The management API often presents a self-signed certificate, so verification is skipped unless this is turned off."
+}

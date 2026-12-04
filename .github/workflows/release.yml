@@ -1,0 +1,142 @@
+name: Release plugin
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: Optional top-level plugin directory to release
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: certimate-market-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      REQUESTED_PLUGIN: ${{ inputs.plugin }}
+      RELEASE_REPO: ${{ github.repository }}
+      GOWORK: "off"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: go.mod
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: certimate-go/plugins
+          ref: e12c0d980775edea531d2cbe4b3061d725ae9083
+          path: .certimate-release-tools
+          persist-credentials: false
+      - name: Find unpublished plugin versions
+        id: plugins
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$REQUESTED_PLUGIN" ]]; then
+            [[ "$REQUESTED_PLUGIN" =~ ^[a-z0-9][a-z0-9_.-]*$ ]]
+            manifests=("$REQUESTED_PLUGIN/manifest.json")
+            test -f "${manifests[0]}"
+          else
+            manifests=(*/manifest.json)
+          fi
+
+          pending=""
+          for manifest in "${manifests[@]}"; do
+            [[ -f "$manifest" ]] || continue
+            directory=${manifest%/manifest.json}
+            [[ "$directory" != _template ]] || continue
+            [[ "$directory" =~ ^[a-z0-9][a-z0-9_.-]*$ ]]
+            provider=$(jq -er '.provider_type | strings | select(test("^[a-z0-9][a-z0-9_.-]*$"))' "$manifest")
+            if [[ "$directory" != "$provider" ]]; then
+              echo "::error::$directory must match provider_type $provider."
+              exit 1
+            fi
+            version=$(jq -er '.version | strings | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+(-[A-Za-z0-9.]+)?$"))' "$manifest")
+            tag="$provider/v$version"
+            if jq -e --arg repo "$RELEASE_REPO" --arg tag "$tag" \
+              '.release.repo == $repo and .release.tag == $tag' "$manifest" >/dev/null; then
+              continue
+            fi
+            pending+="${pending:+ }$directory"
+          done
+          printf 'pending=%s\n' "$pending" >> "$GITHUB_OUTPUT"
+      - name: Test plugins
+        if: steps.plugins.outputs.pending != ''
+        run: go test ./...
+      - name: Publish source tags and update the market catalog
+        if: steps.plugins.outputs.pending != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PENDING_PLUGINS: ${{ steps.plugins.outputs.pending }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          read -r -a plugins <<< "$PENDING_PLUGINS"
+          staging=$(mktemp -d)
+          trap 'rm -rf -- "$staging"' EXIT
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          tag_refs=()
+
+          for directory in "${plugins[@]}"; do
+            manifest="$directory/manifest.json"
+            provider=$(jq -er .provider_type "$manifest")
+            version=$(jq -er .version "$manifest")
+            tag="$provider/v$version"
+            binary=$(jq -er '.binary | strings | select(test("^[a-z0-9][a-z0-9_.-]*$"))' "$manifest")
+            if [[ "$binary" != *.exe ]]; then
+              echo "::error::Use a manifest binary name ending in .exe for the Windows build."
+              exit 1
+            fi
+            icon=$(jq -r '.icon // empty' "$manifest")
+            if [[ -n "$icon" && ( ! "$icon" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ || ! -f "$directory/$icon" ) ]]; then
+              echo "::error::The declared icon must be a file at the root of the plugin directory."
+              exit 1
+            fi
+
+            output=".certimate-release-assets/$directory"
+            mkdir -p "$output"
+            make -f .certimate-release-tools/Makefile build-all PLUGIN="$directory" OUTPUT_DIR="$output"
+            go run ./.certimate-release-tools/cmd/releaseinfo/main.go \
+              -plugin "$directory" -repo "$RELEASE_REPO" -dist "$output"
+
+            index_file="$staging/index"
+            GIT_INDEX_FILE="$index_file" git read-tree "$GITHUB_SHA"
+            archives=$(jq -er '.release.assets[]' "$manifest")
+            while IFS= read -r archive; do
+              blob=$(git hash-object -w --no-filters "$output/$archive")
+              GIT_INDEX_FILE="$index_file" git update-index --add --cacheinfo "100644,$blob,build/$archive"
+            done <<< "$archives"
+            tree=$(GIT_INDEX_FILE="$index_file" git write-tree)
+            release_commit=$(git commit-tree "$tree" -p "$GITHUB_SHA" -m "Publish plugin $tag")
+            git tag "$tag" "$release_commit"
+            tag_ref="refs/tags/$tag"
+            tag_refs+=("$tag_ref:$tag_ref")
+
+            jq --arg commit "$release_commit" '.release.commit = $commit' "$manifest" > "$staging/manifest.json"
+            mv "$staging/manifest.json" "$manifest"
+            git add -- "$manifest"
+          done
+
+          go run ./.certimate-release-tools/cmd/genindex/{main,catalog}.go -o index.json
+          git add -- index.json market/details
+          git commit -m 'Publish plugin market catalog'
+          remote_head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$remote_head" != "$GITHUB_SHA" ]]; then
+            echo "::error::main advanced. Run the workflow again from the latest main."
+            exit 1
+          fi
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+            push --atomic origin HEAD:refs/heads/main "${tag_refs[@]}"
