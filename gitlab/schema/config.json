@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "form/v1",
+  "provider": "gitlab",
+  "category": "deploy",
+  "schema": {
+    "noticeKey": "plugin.gitlab.deploy.notice",
+    "columns": [
+      {
+        "name": "projectId",
+        "valueType": "text",
+        "labelKey": "plugin.gitlab.deploy.projectId.label",
+        "placeholderKey": "plugin.gitlab.deploy.projectId.placeholder",
+        "tooltipKey": "plugin.gitlab.deploy.projectId.tooltip",
+        "required": true
+      },
+      {
+        "name": "domain",
+        "valueType": "text",
+        "labelKey": "plugin.gitlab.deploy.domain.label",
+        "placeholderKey": "plugin.gitlab.deploy.domain.placeholder",
+        "tooltipKey": "plugin.gitlab.deploy.domain.tooltip",
+        "required": true
+      }
+    ]
+  }
+}

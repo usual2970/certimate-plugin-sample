@@ -1,0 +1,20 @@
+{
+  "plugin.gitlab.name": "GitLab Pages",
+  "plugin.gitlab.access.name": "GitLab",
+  "plugin.gitlab.description": "把证书安装到 GitLab Pages 自定义域名。",
+  "plugin.gitlab.deploy.notice": "部署时使用已保存的访问令牌调用 GitLab Pages 域名接口，把完整证书链和私钥安装到项目中已经存在的自定义域名。连通性检查只读取当前用户。",
+  "plugin.gitlab.deploy.projectId.label": "项目",
+  "plugin.gitlab.deploy.projectId.placeholder": "12345678 或 group/project",
+  "plugin.gitlab.deploy.projectId.tooltip": "填写数字项目 ID，或命名空间路径，例如 group/subgroup/project。",
+  "plugin.gitlab.deploy.domain.label": "Pages 域名",
+  "plugin.gitlab.deploy.domain.placeholder": "www.example.com",
+  "plugin.gitlab.deploy.domain.tooltip": "这个项目的 GitLab Pages 设置里已经添加的自定义域名。",
+  "plugin.gitlab.access.serverUrl.label": "GitLab 地址",
+  "plugin.gitlab.access.serverUrl.placeholder": "https://gitlab.com",
+  "plugin.gitlab.access.serverUrl.tooltip": "GitLab.com 或自建实例的根地址，不要带 /api/v4。",
+  "plugin.gitlab.access.token.label": "访问令牌",
+  "plugin.gitlab.access.token.placeholder": "请输入 GitLab 访问令牌",
+  "plugin.gitlab.access.token.tooltip": "个人、项目或组访问令牌，需要能修改目标项目的 Pages 域名。",
+  "plugin.gitlab.access.allowInsecureConnections.label": "忽略 SSL/TLS 证书验证",
+  "plugin.gitlab.access.allowInsecureConnections.tooltip": "GitLab.com 请保持关闭。只有自建实例使用当前主机不信任的证书时才打开。"
+}

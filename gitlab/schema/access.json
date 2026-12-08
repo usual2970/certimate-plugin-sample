@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "form/v1",
+  "provider": "gitlab",
+  "category": "access",
+  "schema": {
+    "columns": [
+      {
+        "name": "serverUrl",
+        "valueType": "text",
+        "labelKey": "plugin.gitlab.access.serverUrl.label",
+        "placeholderKey": "plugin.gitlab.access.serverUrl.placeholder",
+        "tooltipKey": "plugin.gitlab.access.serverUrl.tooltip",
+        "required": true,
+        "default": "https://gitlab.com",
+        "validateWhen": [
+          {
+            "validator": "url"
+          }
+        ]
+      },
+      {
+        "name": "token",
+        "valueType": "secret",
+        "labelKey": "plugin.gitlab.access.token.label",
+        "placeholderKey": "plugin.gitlab.access.token.placeholder",
+        "tooltipKey": "plugin.gitlab.access.token.tooltip",
+        "required": true,
+        "secret": true
+      },
+      {
+        "name": "allowInsecureConnections",
+        "valueType": "switch",
+        "labelKey": "plugin.gitlab.access.allowInsecureConnections.label",
+        "tooltipKey": "plugin.gitlab.access.allowInsecureConnections.tooltip",
+        "default": false
+      }
+    ]
+  }
+}

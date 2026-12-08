@@ -1,0 +1,20 @@
+{
+  "plugin.gitlab.name": "GitLab Pages",
+  "plugin.gitlab.access.name": "GitLab",
+  "plugin.gitlab.description": "Install a certificate on a GitLab Pages custom domain.",
+  "plugin.gitlab.deploy.notice": "Deployment calls the GitLab Pages domains API with the saved token and installs the full certificate chain plus private key on a custom domain that already exists in the project. The connectivity check only reads the current user.",
+  "plugin.gitlab.deploy.projectId.label": "Project",
+  "plugin.gitlab.deploy.projectId.placeholder": "12345678 or group/project",
+  "plugin.gitlab.deploy.projectId.tooltip": "Numeric project ID or the namespace path, such as group/subgroup/project.",
+  "plugin.gitlab.deploy.domain.label": "Pages domain",
+  "plugin.gitlab.deploy.domain.placeholder": "www.example.com",
+  "plugin.gitlab.deploy.domain.tooltip": "The custom domain already added to this project's GitLab Pages settings.",
+  "plugin.gitlab.access.serverUrl.label": "GitLab URL",
+  "plugin.gitlab.access.serverUrl.placeholder": "https://gitlab.com",
+  "plugin.gitlab.access.serverUrl.tooltip": "Root URL of GitLab.com or a self-managed instance. Do not include /api/v4.",
+  "plugin.gitlab.access.token.label": "Access token",
+  "plugin.gitlab.access.token.placeholder": "GitLab access token",
+  "plugin.gitlab.access.token.tooltip": "Personal, project, or group access token that can edit Pages domains in the target project.",
+  "plugin.gitlab.access.allowInsecureConnections.label": "Allow insecure SSL/TLS connections",
+  "plugin.gitlab.access.allowInsecureConnections.tooltip": "Leave this off for GitLab.com. Turn it on only when a self-managed instance uses a certificate this host does not trust."
+}
