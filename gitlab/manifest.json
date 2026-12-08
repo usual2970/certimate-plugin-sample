@@ -21,15 +21,15 @@
       "windows/amd64": "gitlab_windows_amd64.zip"
     },
     "checksums": {
-      "darwin/amd64": "23bd0e82153d6d6b35578f1417f49ed2113b24d5bc7295717413028763957c04",
-      "darwin/arm64": "e1b94bd0a6cfaf836613d474d5567510fb37b94feb0ba0a084e87a130e69767e",
-      "linux/amd64": "5c011ba126adc6488d7997698fb68f1235a3a717a427a3fd58b0e6a1ff77aca5",
-      "linux/arm64": "d834da3157ae31a8f937b903557ce2c1c2c1eddcc1ff1fc6d9f7cad6b22c9e20",
-      "windows/amd64": "ffcaff112e92d2460ed9d96bb691480b2445e8e4fc1d32c7e6831cb0d70725e6"
+      "darwin/amd64": "8f1036fd534d5a0248ceeaaee3665b6b88cd970ac9613ea8c114860df61014bb",
+      "darwin/arm64": "c79c7d0d48aba52eb1bee9c4586b337fa4c6ea8e646b7c328b2b03cc0cc4763e",
+      "linux/amd64": "2a85d1867bf1c30cc9125349ca7541b80e6394ea2171de3fb096fbb1ed7ad7c7",
+      "linux/arm64": "d36ac74f67fcf646bb5a5d52583fcf1bd3ac6ae5500a6cdb8bb64f35e5a1e144",
+      "windows/amd64": "adf385d8db1df400c2d192c16cc74c707cfd2da848ef788681418705fbbb02e8"
     },
     "repo": "usual2970/certimate-plugin-sample",
-    "tag": "gitlab/v0.1.0",
-    "commit": "97bae3b0c2147ccfe514f80f1ce04a61cd7217be"
+    "tag": "gitlab/v0.1.1",
+    "commit": "4724d22e3441d41520d8b501a08828d9420cf417"
   },
   "usages": [
     "hosting"
